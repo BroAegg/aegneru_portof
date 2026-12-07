@@ -5,6 +5,7 @@ import ExperienceSection from "@/components/about/ExperienceSection";
 import CredentialsSection from "@/components/certificates/CredentialsSection";
 import Contact from "@/components/contact/Contact";
 import Footer from "@/components/footer/Footer";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export default function Home() {
   return (
@@ -13,9 +14,15 @@ export default function Home() {
       <main id="main-content" className="flex-1">
         <Hero />
         <SelectedWork />
-        <ExperienceSection />
-        <CredentialsSection />
-        <Contact />
+        <Reveal>
+          <ExperienceSection />
+        </Reveal>
+        <Reveal>
+          <CredentialsSection />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </main>
       <Footer />
     </>

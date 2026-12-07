@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Github,
   CheckCircle2,
@@ -18,6 +18,7 @@ import {
   Zap,
   AlertTriangle,
 } from "lucide-react";
+import { LightboxImage, ReadingProgressBar } from "@/components/ui/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Case Study: ERP & Offline-First POS — Koperasi Manasuka",
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export default function ManasukaCaseStudy() {
   return (
     <div className="min-h-screen bg-[#fafafa] text-slate-900">
+      <ReadingProgressBar />
       {/* Top sticky editorial bar */}
       <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-2">
@@ -116,36 +118,15 @@ export default function ManasukaCaseStudy() {
 
           {/* Crisp Dashboard Preview */}
           <div className="pt-3">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                </div>
-                <span className="rounded bg-white border border-slate-200 px-3 py-0.5 text-[11px] font-mono text-slate-500 truncate max-w-[260px]">
-                  opencoop-enterprise-demo.vercel.app
-                </span>
-                <a
-                  href="https://opencoop-enterprise-demo.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[11px] font-semibold text-[#1f6376] hover:underline inline-flex items-center gap-1"
-                >
-                  Open Live <ArrowUpRight className="w-3 h-3" />
-                </a>
-              </div>
-              <div className="relative aspect-[16/9] w-full bg-slate-100">
-                <Image
-                  src="/projects/koperasi-bermadani.png"
-                  alt="Koperasi Manasuka ERP Executive Dashboard"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 980px"
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
-            </div>
+            <LightboxImage
+              src="/projects/koperasi-bermadani.png"
+              alt="Koperasi Manasuka ERP Executive Dashboard"
+              browserLabel="opencoop-enterprise-demo.vercel.app"
+              statusLabel="Live"
+              statusTone="live"
+              caption="Executive cooperative dashboard displaying SAK-ETAP financial metrics, 12-month cashflow & SHU performance, asset composition, and real-time operational activity."
+              priority
+            />
           </div>
         </section>
 
@@ -509,35 +490,57 @@ export default function ManasukaCaseStudy() {
           </div>
         </section>
 
-        {/* Bottom Navigation */}
-        <section className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Next Case Study & Bottom Navigation */}
+        <section className="pt-10 border-t border-slate-200 space-y-6">
           <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors"
+            href="/projects/tekpang"
+            className="group flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:border-[#1f6376]/40 hover:shadow-md sm:flex-row sm:items-center"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Portfolio</span>
+            <div className="space-y-1">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#1f6376]">
+                Next Case Study &middot; 02
+              </p>
+              <h3 className="text-lg font-bold tracking-tight text-slate-950 group-hover:text-[#1f6376] transition-colors">
+                Academic Accreditation Portal &amp; Multi-Tenant CMS
+              </h3>
+              <p className="text-xs text-slate-500">
+                Multi-tenant Next.js 14 ISR portal for 3 UMBandung study programs with PostgreSQL RBAC
+              </p>
+            </div>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition-all duration-200 group-hover:border-[#1f6376] group-hover:bg-[#1f6376] group-hover:text-white">
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="https://opencoop-enterprise-demo.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full bg-slate-900 hover:bg-[#1f6376] text-white transition-colors"
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Link
+              href="/#work"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors"
             >
-              <span>Open Live Demo</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
-              href="https://github.com/BroAegg/opencoop-enterprise-demo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Selected Work</span>
+            </Link>
+
+            <div className="flex items-center gap-3">
+              <a
+                href="https://opencoop-enterprise-demo.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-slate-900 hover:bg-[#1f6376] text-white transition-colors"
+              >
+                <span>Open Live Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://github.com/BroAegg/opencoop-enterprise-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>

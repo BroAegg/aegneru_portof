@@ -1,21 +1,49 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Stack & Credentials", href: "#credentials" },
-  { label: "Contact", href: "#contact" },
+  { id: "work", label: "Work", href: "#work" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "credentials", label: "Stack & Credentials", href: "#credentials" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 12);
+
+      // Deterministic scroll-spy that handles tall sections (#work) & upward scroll
+      const offset = 140;
+      let current = "";
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset && rect.bottom > offset) {
+          current = link.id;
+          break;
+        }
+      }
+      // If scrolled near the very bottom of the document, highlight Contact
+      if (
+        !current &&
+        window.innerHeight + y >= document.documentElement.scrollHeight - 40
+      ) {
+        current = "contact";
+      }
+      setActiveSection(current);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -39,17 +67,31 @@ export default function Navbar() {
           <span>Aegner Billik</span>
         </a>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav with quiet active indicator */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13.5px] font-medium text-slate-600 hover:text-slate-950 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative py-1 text-[13.5px] font-medium transition-colors ${
+                  isActive
+                    ? "text-slate-950"
+                    : "text-slate-600 hover:text-slate-950"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId={prefersReduced ? undefined : "nav-active-underline"}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#1f6376]"
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right CTA */}
@@ -86,7 +128,11 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-slate-950 py-1"
+                className={`text-sm font-medium py-1 ${
+                  activeSection === link.id
+                    ? "text-[#1f6376] font-semibold"
+                    : "text-slate-700 hover:text-slate-950"
+                }`}
               >
                 {link.label}
               </a>

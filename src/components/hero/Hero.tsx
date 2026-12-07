@@ -1,9 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export default function Hero() {
+  const prefersReduced = useReducedMotion();
+
+  const fadeProps = (delay = 0) =>
+    prefersReduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.48, delay, ease: EASE },
+        };
+
   return (
     <section
       id="home"
@@ -14,23 +28,35 @@ export default function Hero() {
           {/* Left Editorial Column */}
           <div className="lg:col-span-8 space-y-6">
             {/* Quiet Availability Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1 text-xs font-medium text-emerald-800">
+            <motion.div
+              {...fadeProps(0)}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1 text-xs font-medium text-emerald-800"
+            >
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
               <span>Available immediately &middot; Bandung (Onsite / Hybrid) or Remote</span>
-            </div>
+            </motion.div>
 
             {/* Authoritative Editorial Headline */}
-            <h1 className="text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[52px] leading-[1.08]">
+            <motion.h1
+              {...fadeProps(0.06)}
+              className="text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[52px] leading-[1.08]"
+            >
               Fullstack &amp; Backend Engineer building reliable financial software.
-            </h1>
+            </motion.h1>
 
             {/* Concise Value Proposition */}
-            <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
+            <motion.p
+              {...fadeProps(0.12)}
+              className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]"
+            >
               I&apos;m <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, an Informatics Engineering graduate from Universitas Muhammadiyah Bandung (GPA 3.75/4.00, SKL available). I design and ship transactional systems &mdash; from double-entry general ledgers and offline-first POS terminals to multi-tenant web platforms.
-            </p>
+            </motion.p>
 
             {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <motion.div
+              {...fadeProps(0.18)}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
               <a
                 href="#work"
                 className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f6376] transition-colors"
@@ -47,10 +73,13 @@ export default function Hero() {
                 <span>Try Live ERP Demo</span>
                 <ArrowUpRight className="h-4 w-4 text-slate-500" />
               </a>
-            </div>
+            </motion.div>
 
             {/* Subtle Quick Links */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-500">
+            <motion.div
+              {...fadeProps(0.24)}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-500"
+            >
               <a
                 href="/CV_Aegner_Billik_English.pdf"
                 target="_blank"
@@ -94,11 +123,11 @@ export default function Hero() {
                 <Mail className="h-3.5 w-3.5" />
                 <span>aegneru@gmail.com</span>
               </a>
-            </div>
+            </motion.div>
           </div>
 
           {/* Right Portrait & Proof Card */}
-          <div className="lg:col-span-4">
+          <motion.div {...fadeProps(0.14)} className="lg:col-span-4">
             <div className="mx-auto max-w-[300px] lg:max-w-none rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
               <div className="relative aspect-[4/4] w-full overflow-hidden rounded-xl bg-slate-100">
                 <Image
@@ -132,7 +161,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
