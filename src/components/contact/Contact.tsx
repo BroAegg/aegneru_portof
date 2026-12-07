@@ -1,31 +1,44 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { Send, Mail, User, MessageSquare, MessageCircle, Linkedin, Github } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Toast, { useToast } from "@/components/ui/Toast";
+import {
+  Mail,
+  MessageCircle,
+  Linkedin,
+  Github,
+  Copy,
+  Check,
+  Send,
+  FileText,
+} from "lucide-react";
 import { submitContact } from "@/lib/actions";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [honeypot, setHoneypot] = useState("");
   const mountTimestampRef = useRef<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toasts, addToast, removeToast } = useToast();
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(
+    null
+  );
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     mountTimestampRef.current = Date.now();
   }, []);
 
+  const handleCopyEmail = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText("aegneru@gmail.com").catch(() => {});
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
+    setStatus(null);
     try {
       const result = await submitContact({
         name: formData.name,
@@ -35,205 +48,236 @@ export default function Contact() {
         timestampToken: mountTimestampRef.current || undefined,
       });
       if (result.success) {
-        addToast("success", "Message sent! I'll reply to your email shortly.");
+        setStatus({
+          type: "success",
+          text: "Message sent. I will reply to your email shortly.",
+        });
         setFormData({ name: "", email: "", message: "" });
       } else {
-        addToast("error", result.error || "Failed to send message. Please try again.");
+        setStatus({
+          type: "error",
+          text: result.error || "Could not send message. Please email me directly.",
+        });
       }
     } catch {
-      addToast("error", "Connection error. Please check your network and try again.");
+      setStatus({
+        type: "error",
+        text: "Network error. Please email aegneru@gmail.com directly.",
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
   return (
-    <section id="contact" className="relative py-24 md:py-32 scroll-mt-20 md:scroll-mt-24">
-      <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-accent/3 blur-3xl" />
-
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          title="Get in Touch"
-          subtitle="Have an open engineering position, contract, or project in mind? Let's connect directly."
-        />
-
-        {/* Direct Channels Cluster for HR & CTOs */}
-        <div className="mx-auto mb-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
-          <a
-            href="https://wa.me/62895416185355?text=Halo%20Aegner,%20kami%20tertarik%20dengan%20profil%20dan%20portofolio%20Anda"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-card p-5 text-center transition-all duration-300 hover:border-emerald-500/50 hover:bg-emerald-500/5 hover:shadow-xl hover:shadow-emerald-500/5"
-          >
-            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 group-hover:scale-110 transition-transform">
-              <MessageCircle className="h-5 w-5" />
+    <section
+      id="contact"
+      className="border-t border-slate-200/80 bg-white py-20 sm:py-24 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left: Direct Channels */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-2">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1f6376]">
+                Contact
+              </p>
+              <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-slate-950">
+                Let&apos;s talk engineering.
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Open to full-time Fullstack or Backend roles in Bandung (onsite/hybrid) or remote. Reach out directly — I respond fast.
+              </p>
             </div>
-            <span className="font-heading text-sm font-bold text-foreground">WhatsApp</span>
-            <span className="mt-0.5 text-xs text-muted whitespace-nowrap">+62 895-4161-85355</span>
-          </a>
 
-          <a
-            href="mailto:aegneru@gmail.com"
-            className="group flex flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-card p-5 text-center transition-all duration-300 hover:border-accent/50 hover:bg-accent/5 hover:shadow-xl hover:shadow-accent/5"
-          >
-            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent group-hover:scale-110 transition-transform">
-              <Mail className="h-5 w-5" />
-            </div>
-            <span className="font-heading text-sm font-bold text-foreground">Email</span>
-            <span className="mt-0.5 text-xs text-muted truncate max-w-[140px]">aegneru@gmail.com</span>
-          </a>
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#fafafa] px-4 py-3">
+                <a
+                  href="mailto:aegneru@gmail.com"
+                  className="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-900 hover:text-[#1f6376]"
+                >
+                  <Mail className="h-4 w-4 text-[#1f6376]" />
+                  <span>aegneru@gmail.com</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-950 cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-600" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
 
-          <a
-            href="https://www.linkedin.com/in/aegnerbillik/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-card p-5 text-center transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-500/5 hover:shadow-xl hover:shadow-blue-500/5"
-          >
-            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform">
-              <Linkedin className="h-5 w-5" />
-            </div>
-            <span className="font-heading text-sm font-bold text-foreground">LinkedIn</span>
-            <span className="mt-0.5 text-xs text-muted">in/aegnerbillik</span>
-          </a>
-
-          <a
-            href="https://github.com/BroAegg"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-card p-5 text-center transition-all duration-300 hover:border-accent/50 hover:bg-accent/5 hover:shadow-xl hover:shadow-accent/5"
-          >
-            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-dark/80 text-foreground group-hover:scale-110 transition-transform border border-dark-border/60">
-              <Github className="h-5 w-5" />
-            </div>
-            <span className="font-heading text-sm font-bold text-foreground">GitHub</span>
-            <span className="mt-0.5 text-xs text-muted">BroAegg</span>
-          </a>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-2xl"
-        >
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Honeypot field (hidden from real users, traps bots) */}
-            <input
-              type="text"
-              name="company_url"
-              tabIndex={-1}
-              autoComplete="off"
-              value={honeypot}
-              onChange={(e) => setHoneypot(e.target.value)}
-              className="hidden"
-              aria-hidden="true"
-            />
-
-            {/* Name Field */}
-            <div className="group relative">
-              <label
-                htmlFor="contact-name"
-                className="mb-2 block text-sm font-medium text-muted"
+              <a
+                href="https://wa.me/62895416185355?text=Halo%20Aegner,%20kami%20tertarik%20dengan%20profil%20dan%20portofolio%20Anda"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#fafafa] px-4 py-3 text-sm font-semibold text-slate-900 hover:border-slate-300 transition-colors"
               >
-                Name
-              </label>
-              <div className="relative">
-                <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50 transition-colors group-focus-within:text-accent" />
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  maxLength={50}
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  className="w-full rounded-xl border border-dark-border bg-dark-card py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-muted/40 transition-all duration-300 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/20"
-                />
+                <span className="inline-flex items-center gap-2.5">
+                  <MessageCircle className="h-4 w-4 text-emerald-600" />
+                  <span>WhatsApp</span>
+                </span>
+                <span className="font-mono text-xs text-slate-500 whitespace-nowrap">
+                  +62 895-4161-85355
+                </span>
+              </a>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <a
+                  href="https://www.linkedin.com/in/aegnerbillik/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  <Linkedin className="h-3.5 w-3.5 text-[#0a66c2]" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://github.com/BroAegg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  <Github className="h-3.5 w-3.5 text-slate-900" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href="/CV_Aegner_Billik_English.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#1f6376]" />
+                  <span>CV English</span>
+                </a>
+                <a
+                  href="/CV_Aegner_Billik.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#1f6376]" />
+                  <span>CV Indonesia</span>
+                </a>
               </div>
             </div>
+          </div>
 
-            {/* Email Field */}
-            <div className="group relative">
-              <label
-                htmlFor="contact-email"
-                className="mb-2 block text-sm font-medium text-muted"
-              >
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50 transition-colors group-focus-within:text-accent" />
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-dark-border bg-dark-card py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-muted/40 transition-all duration-300 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/20"
-                />
+          {/* Right: Clean Message Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl border border-slate-200 bg-[#fafafa] p-6 sm:p-7 space-y-4"
+            >
+              {/* Honeypot */}
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+                    placeholder="Your name or company"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none"
+                  />
+                </div>
               </div>
-            </div>
 
-            {/* Message Field */}
-            <div className="group relative">
-              <div className="mb-2 flex items-center justify-between">
+              <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-sm font-medium text-muted"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
                   Message
                 </label>
-                <span className="text-xs text-muted/50">
-                  {formData.message.length}/500
-                </span>
-              </div>
-              <div className="relative">
-                <MessageSquare className="absolute left-4 top-4 h-4 w-4 text-muted/50 transition-colors group-focus-within:text-accent" />
                 <textarea
                   id="contact-message"
                   name="message"
-                  required
-                  rows={5}
+                  rows={4}
                   maxLength={500}
+                  required
                   value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell me about your project, contract, or open position..."
-                  className="w-full resize-none rounded-xl border border-dark-border bg-dark-card py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-muted/40 transition-all duration-300 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/20"
+                  onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
+                  placeholder="Share role details, project scope, or interview schedule..."
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none resize-none"
                 />
               </div>
-            </div>
 
-            {/* Submit Button */}
-            <motion.button
-              type="submit"
-              disabled={isSubmitting}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-heading font-semibold text-sm text-white shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              {isSubmitting ? (
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-              ) : (
-                <>
-                  <Send className="h-4 w-4" />
-                  Send Message
-                </>
+              {status && (
+                <div
+                  className={`rounded-xl px-3.5 py-2.5 text-xs font-medium ${
+                    status.type === "success"
+                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      : "bg-rose-50 text-rose-800 border border-rose-200"
+                  }`}
+                >
+                  {status.text}
+                </div>
               )}
-            </motion.button>
-          </form>
-        </motion.div>
-      </div>
 
-      <Toast toasts={toasts} onRemove={removeToast} />
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1f6376] disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

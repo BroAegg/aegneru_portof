@@ -1,47 +1,43 @@
-"use client";
-
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-dark-border bg-dark-card/50 py-10">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-          {/* Brand */}
-          <div>
-            <span className="font-heading text-lg font-bold gradient-text">
-              Aegner Billik, S.Kom.
-            </span>
-            <p className="mt-1 text-xs text-muted">
-              Fullstack & Backend Engineer &bull; Bandung, Indonesia
-            </p>
-          </div>
+    <footer className="border-t border-slate-200/80 bg-white">
+      <div className="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-4 px-6 py-8 text-xs text-slate-500">
+        <div>
+          <span className="font-semibold text-slate-800">Aegner Billik, S.Kom.</span>
+          <span className="mx-2 text-slate-300">&bull;</span>
+          <span>Bandung, Indonesia</span>
+          <span className="mx-2 text-slate-300">&bull;</span>
+          <span>&copy; 2026</span>
+        </div>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            {[
-              { href: "https://github.com/BroAegg", icon: Github, label: "GitHub" },
-              { href: "https://www.linkedin.com/in/aegnerbillik/", icon: Linkedin, label: "LinkedIn" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg p-2 text-muted transition-colors hover:text-accent"
-                aria-label={label}
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
-
-          {/* Copyright */}
-          <p className="flex items-center gap-1 text-xs text-muted/50">
-            © {currentYear} Aegner Billik. All rights reserved.
-          </p>
+        <div className="flex items-center gap-5">
+          <a
+            href="https://github.com/BroAegg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-950 transition-colors"
+          >
+            <Github className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/aegnerbillik/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-950 transition-colors"
+          >
+            <Linkedin className="h-3.5 w-3.5" />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="mailto:aegneru@gmail.com"
+            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-950 transition-colors"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            <span>Email</span>
+          </a>
         </div>
       </div>
     </footer>

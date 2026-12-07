@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -16,32 +9,41 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: "#fafafa",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://aegneru-portof-dun.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://aegner.my.id"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aegner Billik, S.Kom. | Fullstack & Backend Engineer",
+    default: "Aegner Billik — Fullstack & Backend Software Engineer",
     template: "%s | Aegner Billik",
   },
   description:
-    "Portofolio teknis Aegner Billik, S.Kom., Fullstack & Backend Engineer berbasis di Bandung. Pengalaman membangun sistem ERP Koperasi Manasuka (PostgreSQL ACID, offline-first IndexedDB POS), portal CMS multi-tenant, dan microservices OCR.",
+    "Software engineer in Bandung specializing in financial & transactional systems: double-entry accounting (SAK-ETAP), offline-first POS, and ERP architectures built with Laravel, Next.js, React, and PostgreSQL.",
   keywords: [
     "Aegner Billik",
-    "Fullstack Engineer",
-    "Backend Engineer",
+    "Fullstack Software Engineer",
+    "Backend Developer",
     "Next.js",
     "Laravel",
     "PostgreSQL",
     "IndexedDB POS",
-    "Double-Entry Ledger",
+    "Double-Entry General Ledger",
     "FastAPI",
-    "PyTorch",
     "Bandung",
   ],
   authors: [{ name: "Aegner Billik, S.Kom.", url: "https://github.com/BroAegg" }],
@@ -50,24 +52,23 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Aegner Billik, S.Kom. — Fullstack & Backend Engineer",
+    title: "Aegner Billik — Fullstack & Backend Software Engineer",
     description:
-      "Next.js, Laravel & PostgreSQL • Offline-First POS Systems • Double-Entry Ledger Engines",
-    url: "https://aegner.my.id",
-    siteName: "Aegner Billik Portfolio",
-    locale: "id_ID",
+      "Building reliable financial & transactional software: double-entry GL, offline-first POS, and ERP systems.",
+    url: SITE_URL,
+    siteName: "Aegner Billik",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aegner Billik, S.Kom. — Fullstack & Backend Engineer",
+    title: "Aegner Billik — Fullstack & Backend Software Engineer",
     description:
-      "Next.js, Laravel & PostgreSQL • Offline-First POS Systems • Double-Entry Ledger Engines",
+      "Building reliable financial & transactional software: double-entry GL, offline-first POS, and ERP systems.",
     creator: "@BroAegg",
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
   },
   robots: {
     index: true,
@@ -80,13 +81,13 @@ const jsonLdData = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://aegner.my.id/#person",
+      "@id": `${SITE_URL}/#person`,
       name: "Aegner Billik",
       alternateName: ["Aegner Billik, S.Kom.", "BroAegg"],
-      jobTitle: "Fullstack / Backend Engineer",
+      jobTitle: "Fullstack & Backend Software Engineer",
       description:
-        "Fullstack and Backend Software Engineer specializing in Next.js, Laravel, PostgreSQL ACID double-entry ledgers, and offline-first POS systems.",
-      url: "https://aegner.my.id",
+        "Fullstack and Backend Software Engineer specializing in Laravel, Next.js, PostgreSQL ACID double-entry ledgers, and offline-first POS systems.",
+      url: SITE_URL,
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Universitas Muhammadiyah Bandung",
@@ -95,31 +96,6 @@ const jsonLdData = {
         "https://github.com/BroAegg",
         "https://www.linkedin.com/in/aegnerbillik/",
       ],
-      knowsAbout: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Laravel",
-        "PHP",
-        "PostgreSQL",
-        "MySQL",
-        "Redis",
-        "IndexedDB",
-        "FastAPI",
-        "PyTorch",
-        "OpenCV",
-        "ESP32",
-        "WebSockets",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://aegner.my.id/#website",
-      url: "https://aegner.my.id",
-      name: "Aegner Billik Portfolio",
-      publisher: {
-        "@id": "https://aegner.my.id/#person",
-      },
     },
   ],
 };
@@ -131,8 +107,8 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="id"
-      className={`${spaceGrotesk.variable} ${plusJakarta.variable} h-full antialiased`}
+      lang="en"
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -140,15 +116,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
       </head>
-      <body className="min-h-full flex flex-col noise-overlay">
-        {/* Skip to Main Content Link for Keyboard and Screen Reader Accessibility */}
+      <body className="min-h-full flex flex-col bg-[#fafafa] text-slate-900">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[999] rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-white shadow-2xl focus:outline-none focus:ring-2 focus:ring-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[999] rounded-lg bg-[#0f172a] px-4 py-2 text-xs font-semibold text-white shadow-lg"
         >
-          Lewati ke konten utama
+          Skip to main content
         </a>
-
         {children}
       </body>
     </html>
