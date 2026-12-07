@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Github, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 
 const supportingProjects = [
   {
@@ -267,33 +267,18 @@ export default function SelectedWork() {
           {/* 04 — PBF Pharmaceutical Regulatory ERP (Honest Team Project Card) */}
           <article className="editorial-card flex flex-col justify-between overflow-hidden rounded-2xl">
             <div>
-              {/* Light Editorial Compliance Visual */}
-              <div className="flex aspect-[16/10] w-full flex-col justify-between border-b border-slate-200 bg-gradient-to-br from-[#f0f8fa] to-slate-50 p-4 font-mono">
-                <div className="flex items-center justify-between text-[10.5px]">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-[#1f6376]">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    BPOM RI &middot; CDOB
-                  </span>
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9.5px] font-semibold text-amber-800">
-                    In Development
-                  </span>
-                </div>
-
-                <div className="space-y-1.5 text-[10.5px]">
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
-                    <span className="text-slate-500">License Lifecycle</span>
-                    <span className="font-semibold text-slate-900">APJ · SIPA · NIB</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
-                    <span className="text-slate-500">Batch Mutation</span>
-                    <span className="font-semibold text-emerald-700">Audit Trail</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-[10px] text-slate-500">
-                  <span>3-Engineer Team</span>
-                  <span className="font-semibold text-slate-700">Frontend Role</span>
-                </div>
+              {/* Live Build Screenshot Preview */}
+              <div className="group relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
+                <Image
+                  src="/projects/pbf-erp.png"
+                  alt="PBF Pharmaceutical Regulatory ERP Operational Dashboard"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 330px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute right-2.5 top-2.5 rounded-full border border-amber-200 bg-amber-50/95 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold text-amber-800 shadow-sm backdrop-blur-sm">
+                  In Development
+                </span>
               </div>
 
               <div className="p-5 space-y-2.5">
@@ -322,7 +307,7 @@ export default function SelectedWork() {
                 ))}
               </div>
               <div className="pt-3 border-t border-slate-100 text-[11.5px] font-medium text-slate-500">
-                Active team build &middot; Private repository
+                Active 3-person team build &middot; Frontend role &middot; Private repo
               </div>
             </div>
           </article>
