@@ -12,8 +12,10 @@ import {
   FileText,
 } from "lucide-react";
 import { submitContact } from "@/lib/actions";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [honeypot, setHoneypot] = useState("");
   const mountTimestampRef = useRef<number | null>(null);
@@ -50,19 +52,30 @@ export default function Contact() {
       if (result.success) {
         setStatus({
           type: "success",
-          text: "Message sent. I will reply to your email shortly.",
+          text: t(
+            "Pesan berhasil terkirim. Saya akan membalas ke email Anda segera.",
+            "Message sent. I will reply to your email shortly."
+          ),
         });
         setFormData({ name: "", email: "", message: "" });
       } else {
         setStatus({
           type: "error",
-          text: result.error || "Could not send message. Please email me directly.",
+          text:
+            result.error ||
+            t(
+              "Pesan belum dapat dikirim. Silakan hubungi saya langsung via email.",
+              "Could not send message. Please email me directly."
+            ),
         });
       }
     } catch {
       setStatus({
         type: "error",
-        text: "Network error. Please email aegneru@gmail.com directly.",
+        text: t(
+          "Gangguan jaringan. Silakan kirim email langsung ke aegneru@gmail.com.",
+          "Network error. Please email aegneru@gmail.com directly."
+        ),
       });
     } finally {
       setIsSubmitting(false);
@@ -80,13 +93,16 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1f6376]">
-                Contact
+                {t("Kontak", "Contact")}
               </p>
               <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-slate-950">
-                Let&apos;s talk engineering.
+                {t("Mari berdiskusi.", "Let's talk engineering.")}
               </h2>
               <p className="text-sm leading-relaxed text-slate-600">
-                Open to full-time Fullstack or Backend roles in Bandung (onsite/hybrid) or remote. Reach out directly — I respond fast.
+                {t(
+                  "Terbuka untuk posisi penuh waktu Fullstack atau Backend Engineer di Bandung (onsite/hybrid) maupun remote. Silakan hubungi langsung — saya merespons dengan cepat.",
+                  "Open to full-time Fullstack or Backend roles in Bandung (onsite/hybrid) or remote. Reach out directly — I respond fast."
+                )}
               </p>
             </div>
 
@@ -107,12 +123,12 @@ export default function Contact() {
                   {copied ? (
                     <>
                       <Check className="h-3 w-3 text-emerald-600" />
-                      Copied
+                      {t("Tersalin", "Copied")}
                     </>
                   ) : (
                     <>
                       <Copy className="h-3 w-3" />
-                      Copy
+                      {t("Salin", "Copy")}
                     </>
                   )}
                 </button>
@@ -156,15 +172,6 @@ export default function Contact() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
-                  href="/CV_Aegner_Billik_English.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                >
-                  <FileText className="h-3.5 w-3.5 text-[#1f6376]" />
-                  <span>CV English</span>
-                </a>
-                <a
                   href="/CV_Aegner_Billik.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -172,6 +179,15 @@ export default function Contact() {
                 >
                   <FileText className="h-3.5 w-3.5 text-[#1f6376]" />
                   <span>CV Indonesia</span>
+                </a>
+                <a
+                  href="/CV_Aegner_Billik_English.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#1f6376]" />
+                  <span>CV English</span>
                 </a>
               </div>
             </div>
@@ -201,7 +217,7 @@ export default function Contact() {
                     htmlFor="contact-name"
                     className="block text-xs font-semibold text-slate-700 mb-1.5"
                   >
-                    Name
+                    {t("Nama", "Name")}
                   </label>
                   <input
                     id="contact-name"
@@ -210,7 +226,7 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-                    placeholder="Your name or company"
+                    placeholder={t("Nama Anda atau perusahaan", "Your name or company")}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none"
                   />
                 </div>
@@ -228,7 +244,7 @@ export default function Contact() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-                    placeholder="you@company.com"
+                    placeholder={t("nama@perusahaan.co.id", "you@company.com")}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none"
                   />
                 </div>
@@ -239,7 +255,7 @@ export default function Contact() {
                   htmlFor="contact-message"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  Message
+                  {t("Pesan", "Message")}
                 </label>
                 <textarea
                   id="contact-message"
@@ -249,7 +265,10 @@ export default function Contact() {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
-                  placeholder="Share role details, project scope, or interview schedule..."
+                  placeholder={t(
+                    "Sampaikan detail posisi, lingkup proyek, atau jadwal wawancara...",
+                    "Share role details, project scope, or interview schedule..."
+                  )}
                   className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1f6376] focus:outline-none resize-none"
                 />
               </div>
@@ -272,7 +291,11 @@ export default function Contact() {
                 className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1f6376] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                <span>
+                  {isSubmitting
+                    ? t("Mengirim...", "Sending...")
+                    : t("Kirim Pesan", "Send Message")}
+                </span>
               </button>
             </form>
           </div>

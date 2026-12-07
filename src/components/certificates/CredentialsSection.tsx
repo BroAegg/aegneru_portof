@@ -4,22 +4,27 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Award, ChevronDown, ChevronUp, X, ZoomIn } from "lucide-react";
 import { certificateList, type Certificate } from "@/components/certificates/Certificates";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const stackRows = [
   {
-    category: "Languages",
+    categoryId: "Bahasa Pemrograman",
+    categoryEn: "Languages",
     items: ["JavaScript (ES6+)", "TypeScript", "PHP", "Python", "SQL", "C/C++ (ESP32)"],
   },
   {
-    category: "Frameworks & Web",
+    categoryId: "Framework & Web",
+    categoryEn: "Frameworks & Web",
     items: ["Laravel", "React.js", "Next.js (App Router)", "Node.js", "Livewire", "Tailwind CSS", "FastAPI"],
   },
   {
-    category: "Databases & Offline",
+    categoryId: "Database & Offline",
+    categoryEn: "Databases & Offline",
     items: ["PostgreSQL (ACID)", "MySQL", "Redis", "IndexedDB"],
   },
   {
-    category: "Systems & Tooling",
+    categoryId: "Sistem & Tooling",
+    categoryEn: "Systems & Tooling",
     items: [
       "Double-Entry GL (SAK-ETAP)",
       "RBAC",
@@ -38,6 +43,7 @@ const stackRows = [
 export default function CredentialsSection() {
   const [showAllCerts, setShowAllCerts] = useState(false);
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const { lang, t } = useLanguage();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -59,24 +65,30 @@ export default function CredentialsSection() {
         <div className="space-y-8">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1f6376]">
-              Technical Stack
+              {t("Keahlian Teknis", "Technical Stack")}
             </p>
             <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-slate-950 sm:text-4xl">
-              Tools backed by shipped code.
+              {t(
+                "Teknologi yang terbukti di kode nyata.",
+                "Tools backed by shipped code."
+              )}
             </h2>
             <p className="text-sm text-slate-600">
-              Every technology listed here is actively used in production systems or verified repositories above.
+              {t(
+                "Setiap teknologi yang tercantum di bawah digunakan secara aktif pada sistem produksi atau repositori terverifikasi di atas.",
+                "Every technology listed here is actively used in production systems or verified repositories above."
+              )}
             </p>
           </div>
 
           <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
             {stackRows.map((row) => (
               <div
-                key={row.category}
+                key={row.categoryEn}
                 className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-12 sm:items-center"
               >
                 <div className="sm:col-span-3 font-mono text-xs font-semibold text-slate-500">
-                  {row.category}
+                  {lang === "id" ? row.categoryId : row.categoryEn}
                 </div>
                 <div className="sm:col-span-9 flex flex-wrap gap-2">
                   {row.items.map((item) => (
@@ -98,10 +110,13 @@ export default function CredentialsSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1f6376]">
-                Verified Credentials
+                {t("Sertifikasi Terverifikasi", "Verified Credentials")}
               </p>
               <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-slate-950 sm:text-3xl">
-                Certifications &amp; Bangkit Academy ({certificateList.length})
+                {t(
+                  `Sertifikasi & Bangkit Academy (${certificateList.length})`,
+                  `Certifications & Bangkit Academy (${certificateList.length})`
+                )}
               </h2>
             </div>
 
@@ -112,8 +127,11 @@ export default function CredentialsSection() {
             >
               <span>
                 {showAllCerts
-                  ? "Show top 6 credentials"
-                  : `View all ${certificateList.length} credentials`}
+                  ? t("Tampilkan 6 teratas", "Show top 6 credentials")
+                  : t(
+                      `Lihat semua ${certificateList.length} sertifikat`,
+                      `View all ${certificateList.length} credentials`
+                    )}
               </span>
               {showAllCerts ? (
                 <ChevronUp className="h-3.5 w-3.5" />
@@ -142,7 +160,7 @@ export default function CredentialsSection() {
                   <div className="absolute inset-0 flex items-center justify-center bg-slate-950/35 opacity-0 group-hover:opacity-100 transition-opacity">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-slate-900 shadow-md">
                       <ZoomIn className="h-3 w-3 text-[#1f6376]" />
-                      Inspect
+                      {t("Lihat Detail", "Inspect")}
                     </span>
                   </div>
                 </div>
@@ -151,7 +169,7 @@ export default function CredentialsSection() {
                   <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span className="inline-flex items-center gap-1 text-[#1f6376] font-semibold">
                       <Award className="h-3 w-3" />
-                      Verified
+                      {t("Terverifikasi", "Verified")}
                     </span>
                     <span>{cert.date}</span>
                   </div>
@@ -192,7 +210,7 @@ export default function CredentialsSection() {
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
-                aria-label="Close modal"
+                aria-label={t("Tutup jendela", "Close modal")}
               >
                 <X className="h-4 w-4" />
               </button>

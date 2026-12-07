@@ -10,6 +10,7 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { Maximize2, X } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -85,6 +86,7 @@ export function LightboxImage({
   priority = false,
 }: LightboxImageProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -157,7 +159,7 @@ export function LightboxImage({
           />
           <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm backdrop-blur-sm opacity-90 transition-all duration-200 group-hover:opacity-100 group-hover:border-[#1f6376]/40 group-hover:text-[#1f6376]">
             <Maximize2 className="h-3 w-3" />
-            <span>Inspect Full View</span>
+            <span>{t("Lihat Penuh", "Inspect Full View")}</span>
           </span>
         </button>
 

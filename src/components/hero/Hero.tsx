@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   const prefersReduced = useReducedMotion();
+  const { t } = useLanguage();
 
   const fadeProps = (delay = 0) =>
     prefersReduced
@@ -33,15 +35,23 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1 text-xs font-medium text-emerald-800"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              <span>Available immediately &middot; Bandung (Onsite / Hybrid) or Remote</span>
+              <span>
+                {t(
+                  "Siap bergabung segera · Bandung (Onsite / Hybrid) atau Remote",
+                  "Available immediately · Bandung (Onsite / Hybrid) or Remote"
+                )}
+              </span>
             </motion.div>
 
             {/* Authoritative Editorial Headline */}
             <motion.h1
               {...fadeProps(0.06)}
-              className="text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[52px] leading-[1.08]"
+              className="text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[50px] leading-[1.08]"
             >
-              Fullstack &amp; Backend Engineer building reliable financial software.
+              {t(
+                "Fullstack & Backend Engineer yang membangun sistem keuangan & operasional andal.",
+                "Fullstack & Backend Engineer building reliable financial software."
+              )}
             </motion.h1>
 
             {/* Concise Value Proposition */}
@@ -49,7 +59,14 @@ export default function Hero() {
               {...fadeProps(0.12)}
               className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]"
             >
-              I&apos;m <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, an Informatics Engineering graduate from Universitas Muhammadiyah Bandung (GPA 3.75/4.00, SKL available). I design and ship transactional systems &mdash; from double-entry general ledgers and offline-first POS terminals to multi-tenant web platforms.
+              {t(
+                <>
+                  Saya <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah Bandung (IPK 3.75/4.00, SKL resmi tersedia). Saya merancang dan mendeploy sistem transaksional &mdash; mulai dari buku besar double-entry dan kasir POS offline-first hingga platform web multi-tenant.
+                </>,
+                <>
+                  I&apos;m <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, an Informatics Engineering graduate from Universitas Muhammadiyah Bandung (GPA 3.75/4.00, SKL available). I design and ship transactional systems &mdash; from double-entry general ledgers and offline-first POS terminals to multi-tenant web platforms.
+                </>
+              )}
             </motion.p>
 
             {/* Primary Actions */}
@@ -61,7 +78,7 @@ export default function Hero() {
                 href="#work"
                 className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f6376] transition-colors"
               >
-                <span>Selected Work</span>
+                <span>{t("Lihat Proyek Pilihan", "Selected Work")}</span>
                 <ArrowDown className="h-4 w-4" />
               </a>
               <a
@@ -70,7 +87,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:border-slate-400 hover:bg-slate-50 transition-colors"
               >
-                <span>Try Live ERP Demo</span>
+                <span>{t("Coba Demo Live ERP", "Try Live ERP Demo")}</span>
                 <ArrowUpRight className="h-4 w-4 text-slate-500" />
               </a>
             </motion.div>
@@ -81,15 +98,6 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-500"
             >
               <a
-                href="/CV_Aegner_Billik_English.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#1f6376] transition-colors"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                <span>CV English (PDF)</span>
-              </a>
-              <a
                 href="/CV_Aegner_Billik.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -97,6 +105,15 @@ export default function Hero() {
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>CV Indonesia (PDF)</span>
+              </a>
+              <a
+                href="/CV_Aegner_Billik_English.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#1f6376] transition-colors"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>CV English (PDF)</span>
               </a>
               <a
                 href="https://github.com/BroAegg"
@@ -151,13 +168,17 @@ export default function Hero() {
                   <div className="font-mono text-sm font-bold text-slate-900 tabular-nums">
                     1,000+
                   </div>
-                  <div className="text-[10.5px] text-slate-500">POS Tx/mo</div>
+                  <div className="text-[10.5px] text-slate-500">
+                    {t("Tx/Bln POS", "POS Tx/mo")}
+                  </div>
                 </div>
                 <div className="px-1">
                   <div className="font-mono text-sm font-bold text-[#1f6376] tabular-nums">
                     3.75
                   </div>
-                  <div className="text-[10.5px] text-slate-500">S.Kom GPA</div>
+                  <div className="text-[10.5px] text-slate-500">
+                    {t("IPK S.Kom", "S.Kom GPA")}
+                  </div>
                 </div>
               </div>
             </div>
