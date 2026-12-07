@@ -15,11 +15,11 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: [0, 0, 0.2, 1] }}
-      className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.45, ease: [0, 0, 0.2, 1] }}
+      className={`mb-14 ${align === "center" ? "text-center" : "text-left"}`}
     >
       <h2 className="font-heading text-4xl font-bold tracking-tight text-foreground md:text-5xl">
         {title}

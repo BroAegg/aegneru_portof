@@ -334,7 +334,7 @@ export default function Certificates({ standalone = true }: { standalone?: boole
                         src={cert.image}
                         alt={cert.title}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 320px"
                         className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-dark/30 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[1px] flex items-center justify-center">

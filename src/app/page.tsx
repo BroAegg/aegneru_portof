@@ -6,7 +6,6 @@ import Hero from "@/components/hero/Hero";
 import About from "@/components/about/About";
 import ShowcaseSection from "@/components/showcase/ShowcaseSection";
 import Contact from "@/components/contact/Contact";
-import Guestbook from "@/components/guestbook/Guestbook";
 import Footer from "@/components/footer/Footer";
 
 // Dynamic import for Lenis smooth scroll (client only)
@@ -34,10 +33,6 @@ export default function Home() {
         <div className="section-divider mx-auto max-w-7xl" />
 
         <Contact />
-
-        <div className="section-divider mx-auto max-w-7xl" />
-
-        <Guestbook />
       </main>
 
       <Footer />
