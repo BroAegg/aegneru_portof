@@ -95,7 +95,7 @@ export default function LazismuCaseStudyContent() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
             <div className="font-mono text-2xl font-bold tabular-nums text-emerald-700 sm:text-3xl">
-              &le; 12.5%
+              {t("≤ 12,5%", "≤ 12.5%")}
             </div>
             <div className="mt-1 text-xs text-slate-500">
               {t("Batas Maksimal Amil", "Amil Operational Cap")}
@@ -108,7 +108,7 @@ export default function LazismuCaseStudyContent() {
             src="/projects/lazismu.png"
             alt="Lazismu Lengkong ZIS and Waqf Financial Portal Interface"
             browserLabel="lazismu-lengkong · Laravel + Tailwind"
-            statusLabel={t("Capture Build Lokal", "Local Build Capture")}
+            statusLabel={t("Pratinjau Aplikasi", "Application Preview")}
             statusTone="local"
             caption={t(
               "Portal donatur publik yang menampilkan kampanye utama, tombol langsung ke Kalkulator Zakat, alur donasi ramah tamu tanpa wajib login, serta metrik transparansi dampak.",
@@ -243,7 +243,7 @@ export default function LazismuCaseStudyContent() {
           <div className="flex items-center gap-2 text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             <h2 className="text-lg font-bold tracking-tight">
-              {t("Trade-Off Teknis & Pelajaran Jujur", "Honest Trade-offs & Lessons")}
+              {t("Pertimbangan Teknis & Batasan Sistem", "Engineering Trade-offs & Known Limitations")}
             </h2>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">

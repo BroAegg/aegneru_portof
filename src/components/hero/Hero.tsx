@@ -61,7 +61,7 @@ export default function Hero() {
             >
               {t(
                 <>
-                  Saya <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah Bandung (IPK 3.75/4.00, SKL resmi tersedia). Saya merancang dan mendeploy sistem transaksional &mdash; mulai dari buku besar double-entry dan kasir POS offline-first hingga platform web multi-tenant.
+                  Saya <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah Bandung (IPK 3,75/4,00, SKL resmi tersedia). Saya merancang dan meluncurkan sistem transaksional ke produksi &mdash; mulai dari buku besar double-entry dan kasir POS offline-first hingga platform web multi-tenant.
                 </>,
                 <>
                   I&apos;m <strong className="font-semibold text-slate-900">Aegner Billik, S.Kom.</strong>, an Informatics Engineering graduate from Universitas Muhammadiyah Bandung (GPA 3.75/4.00, SKL available). I design and ship transactional systems &mdash; from double-entry general ledgers and offline-first POS terminals to multi-tenant web platforms.
@@ -166,15 +166,15 @@ export default function Hero() {
                 </div>
                 <div className="px-1">
                   <div className="font-mono text-sm font-bold text-slate-900 tabular-nums">
-                    1,000+
+                    {t("1.000+", "1,000+")}
                   </div>
                   <div className="text-[10.5px] text-slate-500">
-                    {t("Tx/Bln POS", "POS Tx/mo")}
+                    {t("Transaksi/Bln", "POS Tx/mo")}
                   </div>
                 </div>
                 <div className="px-1">
                   <div className="font-mono text-sm font-bold text-[#1f6376] tabular-nums">
-                    3.75
+                    {t("3,75", "3.75")}
                   </div>
                   <div className="text-[10.5px] text-slate-500">
                     {t("IPK S.Kom", "S.Kom GPA")}

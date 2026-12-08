@@ -24,7 +24,7 @@ export default function RfidQcCaseStudyContent() {
         number: "01",
         title: t(
           "Sistem ERP & Kasir POS Offline-First — Koperasi Manasuka",
-          "Sistem ERP & Offline-First POS — Koperasi Manasuka"
+          "ERP & Offline-First POS System — Koperasi Manasuka"
         ),
         href: "/projects/manasuka",
         subtitle: t(
@@ -85,7 +85,7 @@ export default function RfidQcCaseStudyContent() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
             <div className="font-mono text-2xl font-bold tabular-nums text-slate-950 sm:text-3xl">
-              3,000ms
+              {t("3.000 ms", "3,000ms")}
             </div>
             <div className="mt-1 text-xs text-slate-500">
               {t("Proteksi Debounce Hardware", "Hardware Debounce Guard")}
@@ -114,7 +114,7 @@ export default function RfidQcCaseStudyContent() {
             src="/projects/rfid-qc.png"
             alt="Monitoring RFID Production Dashboard"
             browserLabel="localhost · Monitoring RFID React Dashboard"
-            statusLabel={t("Capture Build Lokal", "Local Build Capture")}
+            statusLabel={t("Pratinjau Aplikasi", "Application Preview")}
             statusTone="local"
             caption={t(
               "Dashboard monitoring QC berbasis React yang menampilkan komposisi Sewing Output (Good, Reject, Rework, Hasper), grafik tren produksi per jam, dan capaian target shift.",
@@ -279,7 +279,7 @@ if (millis() - lastScanTimeA > scanCooldown && RFID_A.available() > 0) {
           <div className="flex items-center gap-2 text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             <h2 className="text-lg font-bold tracking-tight">
-              {t("Trade-Off Teknis & Keterbatasan Hardware", "Honest Trade-offs & Hardware Constraints")}
+              {t("Pertimbangan Teknis & Batasan Hardware", "Engineering Trade-offs & Hardware Constraints")}
             </h2>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">

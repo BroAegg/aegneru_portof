@@ -75,7 +75,7 @@ const backgroundCards = [
     titleEn: "B.Sc. in Informatics Engineering (S.Kom.)",
     subtitle: "Universitas Muhammadiyah Bandung · 2022 – 2026",
     detailId:
-      "IPK 3.75 / 4.00. Sidang skripsi selesai Juli 2026 (SKL resmi tersedia; wisuda Januari 2027). Skripsi: Sistem OCR e-KTP Otomatis untuk PMB.",
+      "IPK 3,75 / 4,00. Sidang skripsi selesai Juli 2026 (SKL resmi tersedia; wisuda Januari 2027). Skripsi: Sistem OCR e-KTP Otomatis untuk PMB.",
     detailEn:
       "GPA 3.75 / 4.00. Thesis defense completed July 2026 (SKL available; commencement Jan 2027). Thesis: Automated e-KTP Admissions OCR Pipeline.",
   },
@@ -133,7 +133,7 @@ export default function ExperienceSection() {
           </p>
           <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-slate-950 sm:text-4xl">
             {t(
-              "Pengalaman engineering langsung & kepemimpinan.",
+              "Pengalaman teknis & kepemimpinan.",
               "Hands-on engineering & leadership."
             )}
           </h2>

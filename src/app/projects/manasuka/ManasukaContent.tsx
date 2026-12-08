@@ -89,7 +89,7 @@ export default function ManasukaCaseStudyContent() {
           </div>
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
             <div className="font-mono text-2xl sm:text-3xl font-bold text-[#1f6376] tabular-nums">
-              1,000+
+              {t("1.000+", "1,000+")}
             </div>
             <div className="text-xs text-slate-500 mt-1">
               {t("Transaksi/Bln — 0 Hilang", "Monthly POS Tx — Zero Loss")}
@@ -97,7 +97,7 @@ export default function ManasukaCaseStudyContent() {
           </div>
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
             <div className="font-mono text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">
-              &lt; 1.2s
+              {t("< 1,2 dtk", "< 1.2s")}
             </div>
             <div className="text-xs text-slate-500 mt-1">
               {t("Cetak Struk via RFCOMM SPP", "Thermal Print via RFCOMM SPP")}
@@ -105,7 +105,7 @@ export default function ManasukaCaseStudyContent() {
           </div>
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
             <div className="font-mono text-2xl sm:text-3xl font-bold text-emerald-700 tabular-nums">
-              &lt; 15s
+              {t("< 15 dtk", "< 15s")}
             </div>
             <div className="text-xs text-slate-500 mt-1">
               {t("Audit SHU RAT (dulu 3 hari)", "SHU RAT Audit (was 3 days)")}
@@ -527,7 +527,7 @@ export default function ManasukaCaseStudyContent() {
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-600" />
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950">
-              {t("Trade-Off Teknis & Keterbatasan Jujur", "Engineering Trade-offs & Known Limitations")}
+              {t("Pertimbangan Teknis & Batasan Sistem", "Engineering Trade-offs & Known Limitations")}
             </h2>
           </div>
 
@@ -630,7 +630,7 @@ export default function ManasukaCaseStudyContent() {
                     {t("4–6 detik dialog browser", "4–6s browser dialog")}
                   </td>
                   <td className="px-5 py-3.5 font-semibold text-[#1f6376]">
-                    &lt; 1.2s (RFCOMM SPP)
+                    {t("< 1,2 dtk (RFCOMM SPP)", "< 1.2s (RFCOMM SPP)")}
                   </td>
                   <td className="px-5 py-3.5">
                     {t("Streaming langsung byte ESC/POS", "Direct raw ESC/POS bytes")}

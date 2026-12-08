@@ -341,7 +341,7 @@ export default function TekpangCaseStudyContent() {
           <div className="flex items-center gap-2 text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             <h2 className="text-lg font-bold tracking-tight">
-              {t("Trade-Off Teknis & Pelajaran Jujur", "Honest Engineering Trade-offs & Lessons")}
+              {t("Pertimbangan Teknis & Batasan Sistem", "Engineering Trade-offs & Known Limitations")}
             </h2>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">

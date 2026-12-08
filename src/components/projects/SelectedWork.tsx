@@ -132,8 +132,8 @@ export default function SelectedWork() {
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {t(
-                "Enam proyek rekayasa utama — setiap kartu terhubung ke halaman studi kasus lengkap berisi tampilan aplikasi asli, diagram arsitektur, dan trade-off teknis yang jujur.",
-                "Six core engineering projects — every card links to a dedicated architecture case study with real application captures, system diagrams, and honest trade-offs."
+                "Enam proyek pengembangan utama — setiap kartu terhubung ke halaman studi kasus lengkap berisi tampilan aplikasi asli, diagram arsitektur, serta pertimbangan teknis di baliknya.",
+                "Six core engineering projects — every card links to a dedicated architecture case study with real application captures, system diagrams, and engineering trade-offs."
               )}
             </p>
           </div>
@@ -194,7 +194,7 @@ export default function SelectedWork() {
                     >
                       {t(
                         "Sistem ERP & Kasir POS Offline-First — Koperasi Manasuka",
-                        "Sistem ERP & Offline-First POS — Koperasi Manasuka"
+                        "ERP & Offline-First POS System — Koperasi Manasuka"
                       )}
                     </Link>
                   </h3>
@@ -210,15 +210,15 @@ export default function SelectedWork() {
                   <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-center">
                     <div>
                       <div className="font-mono text-xs font-bold text-slate-900 tabular-nums">
-                        1,000+
+                        {t("1.000+", "1,000+")}
                       </div>
                       <div className="text-[10px] text-slate-500">
-                        {t("Tx/bln · 0 Hilang", "Tx/mo · 0 Loss")}
+                        {t("Transaksi/bln", "Tx/mo · 0 Loss")}
                       </div>
                     </div>
                     <div className="border-x border-slate-200/80 px-1">
                       <div className="font-mono text-xs font-bold text-[#1f6376] tabular-nums">
-                        &lt; 1.2s
+                        {t("< 1,2 dtk", "< 1.2s")}
                       </div>
                       <div className="text-[10px] text-slate-500">
                         {t("Cetak Struk", "Thermal Print")}
@@ -226,7 +226,7 @@ export default function SelectedWork() {
                     </div>
                     <div>
                       <div className="font-mono text-xs font-bold text-emerald-700 tabular-nums">
-                        &lt; 15s
+                        {t("< 15 dtk", "< 15s")}
                       </div>
                       <div className="text-[10px] text-slate-500">
                         {t("Audit RAT", "RAT Audit")}

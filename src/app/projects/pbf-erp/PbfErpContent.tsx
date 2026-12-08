@@ -98,7 +98,7 @@ export default function PbfErpCaseStudyContent() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
             <div className="font-mono text-xl font-bold text-amber-700 sm:text-2xl">
-              {t("In Dev", "In Dev")}
+              {t("Tahap Dev", "In Dev")}
             </div>
             <div className="mt-1 text-xs text-slate-500">
               {t("Rencana Pengajuan Apoteker", "Planned Pharmacist Pitch")}
@@ -277,7 +277,7 @@ export default function PbfErpCaseStudyContent() {
           <div className="flex items-center gap-2 text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             <h2 className="text-lg font-bold tracking-tight">
-              {t("Status Jujur & Trade-Off Teknis", "Honest Status & Engineering Trade-offs")}
+              {t("Status Proyek & Pertimbangan Teknis", "Project Status & Engineering Trade-offs")}
             </h2>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">

@@ -110,7 +110,7 @@ export default function CredentialsSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1f6376]">
-                {t("Sertifikasi Terverifikasi", "Verified Credentials")}
+                {t("Kredensial & Sertifikasi", "Verified Credentials")}
               </p>
               <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-slate-950 sm:text-3xl">
                 {t(

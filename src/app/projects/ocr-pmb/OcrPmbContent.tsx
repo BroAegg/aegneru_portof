@@ -104,7 +104,7 @@ export default function OcrPmbCaseStudyContent() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
             <div className="font-mono text-2xl font-bold tabular-nums text-slate-950 sm:text-3xl">
-              1,000+
+              {t("1.000+", "1,000+")}
             </div>
             <div className="mt-1 text-xs text-slate-500">
               {t("Cakupan Data Pendaftar", "Applicant Records Scope")}
@@ -293,7 +293,7 @@ denoised = cv2.bilateralFilter(enhanced, d=9, sigmaColor=75, sigmaSpace=75)`}
           <div className="flex items-center gap-2 text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             <h2 className="text-lg font-bold tracking-tight">
-              {t("Trade-Off Teknis & Batasan Kasus", "Honest Trade-offs & Edge Cases")}
+              {t("Pertimbangan Teknis & Batasan Sistem", "Engineering Trade-offs & Known Limitations")}
             </h2>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
